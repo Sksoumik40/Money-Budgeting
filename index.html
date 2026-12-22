@@ -14,12 +14,12 @@ function save(){let x=bytes(JSON.stringify(d));return queue=queue.then(async()=>
 onstorage=e=>{if(e.key===key||!e.key)location.reload()}
 function gate(reset=false){
 let first=!v,q=reset||first
-root.innerHTML='<main class=gate><article class=hero><small>Personal finance / 01</small><h1>Fuck You<br>Money<b>!</b></h1>Discipline buys freedom.</article><article><h2>'+(first?'Create your vault':reset?'Reset passcode':'Welcome back')+'</h2><form id=auth>'+(q?'<label>Your favorite mathematics teacher in high school<input required name=answer type=password autocomplete=off pattern=".*\\S.*"></label><p>Use lowercase letters. '+(first?'This answer is permanent.':'')+'</p>':'')+'<label>'+(q?'New passcode':'Passcode')+'<input required type=password autocomplete=off inputmode=numeric pattern="[0-9]{6,}" placeholder="6 or more digits" name=pin></label>'+(q?'<label>Confirm passcode<input required type=password name=repeat inputmode=numeric></label>':'')+'<button type=submit>'+(q?'Save and unlock':'Unlock')+'</button></form><p id=notice></p>'+(first?'':reset?'<button onclick="gate()">Back to unlock</button>':'<button onclick="gate(true)">Forgot passcode?</button>')+'<p>Encrypted on this browser only. Clearing site data or entering 11 incorrect recovery answers erases this vault.</p></article></main>'
+root.innerHTML='<main class=gate><article class=hero><small>Personal finance / 01</small><h1>Fuck You<br>Money<b>!</b></h1>Discipline buys freedom.</article><article><h2>'+(first?'Create your vault':reset?'Reset passcode':'Welcome back')+'</h2><form id=auth>'+(q?'<label>Who was your favorite mathematics teacher in high school?<input required name=answer type=password autocomplete=off pattern=".*\\S.*"></label><p>Answers are automatically converted to lowercase. '+(first?'This answer is permanent.':'')+'</p>':'')+'<label>'+(q?'New passcode':'Passcode')+'<input required type=password autocomplete=off inputmode=numeric pattern="[0-9]{6,}" placeholder="6 or more digits" name=pin></label>'+(q?'<label>Confirm passcode<input required type=password name=repeat inputmode=numeric></label>':'')+'<button type=submit>'+(q?'Save and unlock':'Unlock')+'</button></form><p id=notice></p>'+(first?'':reset?'<button onclick="gate()">Back to unlock</button>':'<button onclick="gate(true)">Forgot passcode?</button>')+'<p>Encrypted on this browser only. Clearing site data or entering 11 incorrect recovery answers erases this vault.</p></article></main>'
 if(reset&&v.bad>=5)notice.textContent='Warning! '+(11-v.bad)+' more incorrect answers will permanently erase this vault.'
 auth.onsubmit=async e=>{
 e.preventDefault();let f=e.target,{pin,answer,repeat}=Object.fromEntries(new FormData(f))
 if(q&&repeat!==pin)return notice.textContent='Passcodes must match.'
-if(q&&answer!==answer.toLowerCase())return notice.textContent='Enter your answer in lowercase.'
+if(q)answer=answer.toLowerCase()
 f.querySelector('button').disabled=true;let raw
 if(first&&read())return location.reload();if(first){v={salt:[...random(16)],bad:0};raw=random(32);v.answer=await seal(await derive('a'+answer.trim()),raw);d=[]}
 else try{raw=await openBox(await derive(reset?'a'+answer.trim():'p'+pin),reset?v.answer:v.pin)}
@@ -43,6 +43,8 @@ let f=entry.elements;f.date.value=t===4?'':today();if(x.kind)f.kind.value=x.kind
 if(w)(f.kind.onchange=()=>extra.innerHTML=f.kind.value==='Custom'?'<label>Notes<textarea name=memo required></textarea></label>':f.kind.value==='Sent to India'?field('Received (₹) · display only','inr','number',false):'')()
 for(let k in x)if(f.namedItem(k))f.namedItem(k).value=x[k]
 entry.onsubmit=e=>{e.preventDefault();let y={t,parent,id:crypto.randomUUID(),...x,...Object.fromEntries(new FormData(entry))}
+if(y.title)y.title=y.title.trim().replace(/(^|\s)[a-z]/g,s=>s.toUpperCase())
+if(y.memo)y.memo=y.memo.trim().replace(/(^|[.!?]\s+)[a-z]/g,s=>s.toUpperCase())
 if(w){if(y.kind!=='Custom')delete y.memo;if(y.kind!=='Sent to India')delete y.inr}
 if(t===13&&+y.amount>left(d.find(z=>z.id===parent))+.001)return alert('Payment exceeds remaining debt.')
 if(t===4&&+y.amount<paid(y))return alert('Starting debt must cover payments.')
