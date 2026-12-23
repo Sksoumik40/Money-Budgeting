@@ -72,3 +72,14 @@ main.gate{margin:0;width:100%;max-width:none;min-height:100svh;background:#0c121
 .gate #notice{margin:1vh 0}
 .gate.setup{background-attachment:fixed}
 @media(max-width:890px){main.gate{background:linear-gradient(0deg,#0c121c 4%,#0c121cdd 67%,#0c121c33),url(ascension.webp) right top/auto 75svh no-repeat,#0c121c;padding:28px 7vw}.gate .panel{width:min(100%,480px);margin:auto 0;padding-top:12vh}.gate h1{margin-bottom:4vh}.gate.setup .panel{padding-top:5vh}}
+.story-stage{display:flow-root;overflow-anchor:none}
+.story-stage.turning{overflow:clip;pointer-events:none;isolation:isolate}
+.story-stage.turning>*{will-change:transform,opacity}
+@media(min-width:761px){main:has(.story-stage){min-height:100dvh}}
+body:has(.story-stage){overscroll-behavior-y:none}
+aside{z-index:3}
+.home #view:not(:has(.cover:not([hidden]))){padding-top:0}
+@media(min-width:1001px){
+ .home #view:not(:has(.cover:not([hidden]))) .bar{position:absolute}
+ .home #view:not(:has(.cover:not([hidden]))) .story-stage{padding-top:52px}
+}
