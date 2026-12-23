@@ -80,52 +80,97 @@ function paint(){
  b.firstChild.disabled=current===0;b.lastChild.disabled=current===parts.length-1
  b.children[1].textContent=(current+1)+' / '+parts.length
 }
-function focal(sheet,dir){
+function detailsForMotion(sheet){
  const visible=el=>{
-  const r=el.getBoundingClientRect()
-  return r.width&&r.height&&r.bottom>0&&r.top<innerHeight
+  const b=el.getBoundingClientRect()
+  return b.width>0&&b.height>0&&b.bottom>0&&b.top<innerHeight&&b.left<innerWidth&&b.right>0
  }
- const choices=dir>0?
- ['.income','.deck article','.value','svg','.keys','summary','h2','h1','p','small','button','article']:
- ['.deck article','.value','.income','svg','summary','.keys','h1','h2','small','p','button','article']
- for(const selector of choices){
-  const objects=[...sheet.querySelectorAll(selector)].filter(visible)
-  if(objects.length)return objects[Math.floor(objects.length/2)]
- }
- return sheet
-}
-async function zoom(sheet,dir,enter){
- if(!sheet.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return
- const obj=focal(sheet,dir),r=obj.getBoundingClientRect(),a=sheet.getBoundingClientRect()
- const x=r.left+r.width/2,y=r.top+r.height/2
- const dx=a.left+a.width/2-x,dy=(Math.max(0,a.top)+Math.min(innerHeight,a.bottom))/2-y
- const scale=Math.max(2.6,Math.min(6,a.width/Math.max(1,r.width)*1.6))
- sheet.style.transformOrigin=(x-a.left)+'px '+(y-a.top)+'px'
- const frames=[
-  {transform:'none',opacity:1},
-  {transform:'translate('+dx*.46+'px,'+dy*.46+'px) scale(1.45)',opacity:1,offset:.5},
-  {transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')',opacity:0}
- ]
- const timing={duration:enter?350:400,easing:enter?'cubic-bezier(.17,.78,.23,1)':'cubic-bezier(.55,0,.82,.5)',direction:enter?'reverse':'normal'}
- if(obj!==sheet)obj.animate([{filter:'brightness(1)'},{filter:'brightness(1.55)',transform:'scale(1.14)'}],timing)
- try{await sheet.animate(frames,timing).finished}finally{sheet.style.transformOrigin=''}
+ const find=s=>[...sheet.querySelectorAll(s)].filter(visible)
+ let marks=find('.bars i')
+ if(!marks.length)marks=find('svg:not(.ribbon) path[pathLength]')
+ if(!marks.length)marks=find('.keys button')
+ if(!marks.length)marks=find('article')
+ if(!marks.length&&sheet.matches('article')&&visible(sheet))marks=[sheet]
+ return marks.map(el=>{
+  const rect=el.getBoundingClientRect(),style=getComputedStyle(el)
+  if(el instanceof SVGGeometryElement){
+   const m=el.getScreenCTM(),p=new DOMPoint(110,110).matrixTransform(m)
+   const amount=Math.min(1,Math.max(0,parseFloat(el.getAttribute('stroke-dasharray'))/100))
+   return {x:p.x,y:p.y-45*m.d,w:180*m.a,h:90*m.d,r:90*m.a,arc:amount||1,color:amount?style.stroke:'#273649',weight:16*m.a}
+  }
+  const bar=el.matches('.bars i')
+  return {x:rect.left+rect.width/2,y:rect.top+rect.height/2,w:rect.width,h:rect.height,r:parseFloat(style.borderRadius)||0,arc:0,color:bar?style.backgroundColor:style.borderTopColor,weight:bar?Math.min(rect.height,rect.width):1.4}
+ })
 }
 async function turn(dir){
  const list=parts,next=current+dir
  if(busy||!list[next]||modal.open||!secret||!list[current].isConnected)return
  busy=true
- const stage=list[current].parentElement
- stage.classList.add('turning')
+ const old=list[current],stage=old.parentElement
+ const valid=()=>parts===list&&secret&&stage.isConnected
+ const show=()=>{current=next;paint();scrollTo({top:0,behavior:'instant'})}
+ const layer=document.createElement('canvas')
  try{
-  await zoom(list[current],dir,false).catch(()=>{})
-  if(parts!==list||!secret||!stage.isConnected)return
-  current=next
-  paint()
-  scrollTo({top:0,behavior:'instant'})
-  await zoom(list[current],-dir,true).catch(()=>{})
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){show();return}
+  const from=detailsForMotion(old)
+  stage.classList.add('turning')
+  const width=innerWidth,height=innerHeight,dpr=Math.min(2,devicePixelRatio)
+  layer.width=width*dpr;layer.height=height*dpr
+  layer.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2'
+  layer.setAttribute('aria-hidden','true')
+  const ctx=layer.getContext('2d')
+  if(!ctx){show();return}
+  ctx.scale(dpr,dpr)
+  ctx.lineJoin=ctx.lineCap='round'
+  document.body.append(layer)
+  const bounds=stage.getBoundingClientRect()
+  const center=(bounds.left+bounds.right)/2
+  const cardJoin=page!==1&&page!==4
+  const mid=Math.max(height*.32,Math.min(height*.57,(bounds.top+height)/2))
+  const smooth=n=>{n=Math.min(1,Math.max(0,n));return n*n*(3-2*n)}
+  // Both halves meet on the same compact rounded contour.
+  function draw(items,t){
+   ctx.clearRect(0,0,width,height)
+   const u=smooth(t),radius=Math.min(54,width*.092)
+   items.forEach((m,i)=>{
+    const mix=(a,b)=>a+(b-a)*u
+    const x=mix(m.x,center),y=mix(m.y,mid)
+    const w=mix(m.w,cardJoin?Math.min(bounds.width*.56,380):2*radius+3),h=mix(m.h,cardJoin?Math.min(height*.2,145):2*radius+3)
+    const weight=mix(m.weight,3)
+    ctx.beginPath()
+    ctx.lineWidth=weight
+    ctx.strokeStyle='color-mix(in srgb,'+m.color+' '+(100-u*100)+'%,#8bacd3)'
+    ctx.globalAlpha=smooth(t*6)*(i===0?1:1-smooth((t-.36)/.64))
+    if(m.arc){
+     ctx.arc(x,y+(1-u)*m.h/2,mix(m.r,radius),Math.PI,Math.PI*(1+mix(m.arc,2)))
+    }else{
+     const rw=Math.max(.1,w-weight),rh=Math.max(.1,h-weight)
+     ctx.roundRect(x-rw/2,y-rh/2,rw,rh,Math.min(rw/2,rh/2,mix(m.r,cardJoin?22:radius)))
+    }
+    ctx.stroke()
+   })
+  }
+  let to
+  const start=performance.now()
+  while(valid()){
+   const now=await new Promise(requestAnimationFrame)
+   if(!valid())return
+   const t=Math.min(1,(now-start)/880)
+   if(t>=.5&&!to){
+    old.style.opacity=''
+    show()
+    to=detailsForMotion(list[next])
+   }
+   const depth=2*Math.min(t,1-t)
+   list[current].style.opacity=1-smooth(depth*1.32)
+   draw(to||from,depth)
+   if(t===1)break
+  }
  }finally{
+  layer.remove()
+  old.style.opacity=list[next].style.opacity=''
   stage.classList.remove('turning')
-  if(parts===list)busy=false
+  if(parts===list){busy=false;if(current!==next&&valid())show()}
  }
 }
 function eligible(t){
