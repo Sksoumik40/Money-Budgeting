@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b0c0d;color:#f5f5f3;font:15px/1.55 system-ui}aside{position:fixed;inset:0 auto 0 0;width:236px;background:#111214;border-right:1px solid #292b2d;padding:24px 15px;overflow:auto}main{margin-left:236px;padding:4vw;max-width:1400px}article,dialog{background:linear-gradient(135deg,#1d1f22,#141517);border:1px solid #303236;color:inherit;border-radius:20px;padding:24px;margin:12px 0;overflow-wrap:anywhere}dialog{margin:auto;width:min(440px,94vw)}dialog::backdrop{background:#000b}h1,h2,h3{letter-spacing:-.045em;margin:6px 0 18px;line-height:1.14}h1{font-size:clamp(32px,4vw,58px)}b,small{color:#ff8748}small{letter-spacing:.14em;font-weight:750;text-transform:uppercase}p,label,summary{color:#adb1b8}button,input,select,textarea{background:#292c30;color:inherit;border:1px solid #393c40;padding:13px;border-radius:10px;font:inherit;max-width:100%}input,textarea,select{display:block;width:100%;background:#101113;margin:5px 0 14px}button,summary{cursor:pointer}button:hover{border-color:coral}aside button{width:100%;text-align:left;background:none;border-color:transparent;color:#b2b5bb;padding:10px}button.on,button[type=submit]{background:#ff783d;color:#140e09;font-weight:bold}button{margin:2px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:14px}section article{margin:5px 0}.hero{background:repeating-radial-gradient(ellipse at 110% 150%,transparent 0 11px,#ff844425 12px 13px),linear-gradient(110deg,#191a1d 50%,#512712);padding:34px}.gate{margin:7vh auto;width:min(430px,94%);padding:0}.keys{display:grid;grid-template-columns:repeat(4,1fr)}.keys button{font-size:21px}svg{display:block;margin:auto;width:200px;max-width:100%}hr{border:0;border-top:1px solid #36383b}summary{padding:12px}#notice{color:#ffa678} @media(max-width:760px){aside{position:static;width:auto;padding:12px}nav{display:flex;overflow:auto}aside button{white-space:nowrap;width:auto}main{margin:auto}article{padding:17px}}
 html{overscroll-behavior:none;overflow-x:clip}body{overflow-x:clip}[hidden]{display:none!important}nav span{display:inline-block;width:24px;font-size:18px}aside h3,.bar,.intro{display:flex;align-items:center;gap:10px}.bar{justify-content:flex-end;color:#ff8748}.bar button:disabled{opacity:.25;cursor:default}.intro{position:fixed;inset:0;z-index:50;flex-direction:column;justify-content:center;background:radial-gradient(circle at center,#351e14,#0b0c0d 62%);animation:salute 2s both;text-align:center}.intro img{width:96px;height:96px;margin-bottom:22px}@keyframes salute{0%{opacity:0;transform:scale(.72)}20%,75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}@media(prefers-reduced-motion:reduce){.intro{animation:none}}@media(max-width:760px){nav{position:relative}aside h3{margin-bottom:6px}}
-</style><link rel="stylesheet" href="storm.css"><link rel=icon href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMiAtMTYgMTIwIDEyMCI+PHJlY3QgeD0iLTEyIiB5PSItMTYiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjQiIGZpbGw9Im5vbmUiLz48cGF0aCBmaWxsPSIjNTI2Zjk0IiBkPSJNMCAwSDk2TDgxIDE4SDBaTTAgMzBINDhMMzQgNDhIMTlWODVIMFpNNTQgMzBINzBMNTUgNTFWODVIMzdWNTNaIi8+PC9zdmc+Cg=="><body><div id=root></div><dialog id=modal></dialog>
+</style><link rel="stylesheet" href="storm.css?v=04"><link rel=apple-touch-icon href="graphite.png"><link rel=icon href="graphite.png"><body><div id=root></div><dialog id=modal></dialog>
 <script>
 const key='fym1',C=crypto.subtle,enc=new TextEncoder(),bytes=s=>enc.encode(s),random=n=>crypto.getRandomValues(new Uint8Array(n)),read=()=>JSON.parse(localStorage.getItem(key)),E=s=>document.getElementById(s)
 let v=read(),secret,d,page=0,timer,queue=Promise.resolve()
@@ -15,7 +15,16 @@ function save(){let x=bytes(JSON.stringify(d));return queue=queue.then(async()=>
 onstorage=e=>{if(e.key===key||!e.key)location.reload()}
 function gate(reset=false){
 let first=!v,q=reset||first
-root.innerHTML='<main class=gate><article class=hero><small>Personal finance / 01</small><h1>Fuck You<br>Money<b>!</b></h1>Discipline buys freedom.</article><article><h2>'+(first?'Create your vault':reset?'Reset passcode':'Welcome back')+'</h2><form id=auth>'+(q?'<label>Who was your favorite mathematics teacher in high school?<input required name=answer type=password autocomplete=off pattern=".*\\S.*"></label><p>Answers are automatically converted to lowercase. '+(first?'This answer is permanent.':'')+'</p>':'')+'<label>'+(q?'New passcode':'Passcode')+'<input required type=password autocomplete=off inputmode=numeric pattern="[0-9]{6,}" placeholder="6 or more digits" name=pin></label>'+(q?'<label>Confirm passcode<input required type=password name=repeat inputmode=numeric></label>':'')+'<button type=submit>'+(q?'Save and unlock':'Unlock')+'</button></form><p id=notice></p>'+(first?'':reset?'<button onclick="gate()">Back to unlock</button>':'<button onclick="gate(true)">Forgot passcode?</button>')+'<p>Encrypted on this browser only. Clearing site data or entering 11 incorrect recovery answers erases this vault.</p></article></main>'
+root.innerHTML='<main class="gate '+(q?'setup':'login')+'"><header>'+emblem+'Fuck You Money!</header><div class="panel"><small>Personal vault</small><h1>'+(reset?'Reset passcode':'Welcome back,<br>Soumik.')+'</h1>'+(first?'<h2>Create your vault</h2>':'')+'<form id=auth>'+(q?'<label>Who was your favorite mathematics teacher in high school?<input required name=answer type=password autocomplete=off pattern=".*\\S.*"></label><p>Answers are automatically converted to lowercase. '+(first?'This answer is permanent.':'')+'</p>':'')+'<label>'+(q?'New passcode':'Enter your passcode')+'<input required type=password autocomplete=off inputmode=numeric pattern="[0-9]{6,}" placeholder="6 or more digits" name=pin>'+(q?'':'<span class="dots" aria-hidden="true"></span>')+'</label>'+(q?'<label>Confirm passcode<input required type=password name=repeat inputmode=numeric></label>':'')+'<button type=submit>'+(q?'Save and unlock':'Unlock vault')+'</button></form><p id=notice></p>'+(first?'':reset?'<button onclick="gate()">Back to unlock</button>':'<button onclick="gate(true)">Forgot passcode?</button>')+(q?'<p>Encrypted on this browser only. Clearing site data or entering 11 incorrect recovery answers erases this vault.</p>':'')+'</div></main>'
+if(!q){
+ const pin=auth.elements.pin,dots=root.querySelector('.dots')
+ function paintPin(){
+  const n=pin.value.length
+  pin.classList.toggle('long',n>6)
+  dots.innerHTML=Array.from({length:6},(_,i)=>'<i class="'+(i<n?'filled':'')+'"></i>').join('')
+ }
+ pin.oninput=paintPin;paintPin()
+}
 if(reset&&v.bad>=5)notice.textContent='Warning! '+(11-v.bad)+' more incorrect answers will permanently erase this vault.'
 auth.onsubmit=async e=>{
 e.preventDefault();let f=e.target,{pin,answer,repeat}=Object.fromEntries(new FormData(f))
@@ -35,15 +44,7 @@ v.fail=0;await save();go(0);touch()
 function touch(){clearTimeout(timer);if(secret)timer=setTimeout(lock,300000)}
 function lock(){queue.then(()=>location.reload())}
 onpointerdown=onkeydown=touch
-const emblem='<img width="42" height="42" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMiAtMTYgMTIwIDEyMCI+PHJlY3QgeD0iLTEyIiB5PSItMTYiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjQiIGZpbGw9Im5vbmUiLz48cGF0aCBmaWxsPSIjNTI2Zjk0IiBkPSJNMCAwSDk2TDgxIDE4SDBaTTAgMzBINDhMMzQgNDhIMTlWODVIMFpNNTQgMzBINzBMNTUgNTFWODVIMzdWNTNaIi8+PC9zdmc+Cg==">'
-function greet(){
- const intro=document.createElement('div')
- intro.className='intro'
- intro.innerHTML=emblem+'<h1>Welcome back, <b>Soumik.</b></h1>'
- document.body.append(intro);root.inert=true
- const end=()=>{intro.remove();root.inert=false}
- intro.onclick=end;setTimeout(end,matchMedia('(prefers-reduced-motion:reduce)').matches?650:2050)
-}
+const emblem='<img width="42" height="42" alt="" src="graphite.png">'
 let current=0,parts=[],busy=false,stamp=0,sy=0,origin=null
 function refreshCalc(){document.querySelectorAll("nav span,aside h3 img").forEach(x=>x.remove());sheets()}
 function sheets(){
@@ -99,7 +100,7 @@ addEventListener('wheel',e=>{
 addEventListener('touchstart',e=>{sy=e.touches[0].clientY;origin=eligible(e.target)?[e.target,boundary(-1),boundary(1)]:null},{passive:true})
 addEventListener('touchend',e=>{let dy=sy-e.changedTouches[0].clientY;if(origin&&Math.abs(dy)>55&&origin[dy>0?2:1])turn(Math.sign(dy),origin[0]);origin=null})
 addEventListener('keydown',e=>{if(eligible(e.target)||e.target===document.body&&secret&&!modal.open){let dir=({ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1})[e.key];if(dir&&boundary(dir)){e.preventDefault();turn(dir)}}})
-gate(v?.fail>=3);greet()
+gate(v?.fail>=3)
 
 const tabs=['Dashboard','Financial Health','Income','Bank Accounts','Debt Payoff','Bills & Subscriptions','Other Withdrawals','Savings','Paycheck Planner','Financial Calendar','Calculator','Reports','Settings'],types={2:['Biweekly paycheck','Prop firm payout','Other income'],3:['Checking','Cash','Other account'],4:['Credit card','Borrowed from Wifey','Other debt'],5:['Monthly bill','Subscription','Prop firm fee','One-time bill'],6:['Sent to India','Unexpected expenses','Custom'],7:['Freedom fund','Savings fund','Investment'],8:['Paycheck plan'],13:['Payment']},today=()=>new Date().toLocaleDateString('sv-SE'),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'}),rows=t=>d.filter(x=>x.t===t),sum=(r,k='amount')=>r.reduce((a,x)=>a+Number(x[k]||0),0),paid=x=>sum(rows(13).filter(y=>y.parent===x.id)),left=x=>Math.max(0,x.amount-paid(x)),btn=(s,a)=>'<button onclick="'+a+'">'+s+'</button>',opts=a=>a.map(s=>'<option>'+s+'</option>').join(''),field=(s,k,t='number',required=true)=>'<label>'+s+'<input name='+k+' type='+t+(required?' required':'')+(t==='number'?' min=0 step=0.01':'')+'></label>',tile=(s,n)=>'<article><p>'+s+'</p><h2>'+money(n)+'</h2></article>'
 function add(t=page,i=-1,parent){

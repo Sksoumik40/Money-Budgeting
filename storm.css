@@ -49,3 +49,26 @@ aside button.on{background:#223045;border-color:transparent;color:#b4bfd0}
 @media(max-width:760px){.deck .value{font-size:clamp(20px,6vw,30px)!important}}
 .home #view:not(:has(.cover:not([hidden]))){padding-top:55px}
 .home #view:not(:has(.cover:not([hidden]))) .bar{position:static}
+main.gate{margin:0;width:100%;max-width:none;min-height:100svh;background:#0c121c url(ascension.webp) center/100% 100% no-repeat;display:flex;flex-direction:column;padding:5vh 0 5vh 3.75vw;color:#c2ccdb}
+.gate header{display:flex;align-items:center;gap:16px;font:650 clamp(21px,1.65vw,35px) Space}
+.gate header img{width:clamp(44px,3vw,72px);height:auto}
+.gate .panel{margin:auto 0 auto 1.95vw;width:clamp(345px,32.75vw,740px);padding:5vh 0 1vh}
+.gate small{color:#899eb9}
+.gate h1{font-size:clamp(42px,3.4vw,78px);line-height:1.27;margin:2.5vh 0 6vh}
+.gate.setup h1{margin-bottom:20px;font-size:clamp(32px,3vw,54px)}
+.gate label{position:relative;display:block;font-size:clamp(17px,1.43vw,32px);color:#9bafca}
+.gate.login input{height:clamp(76px,9vh,130px);margin:2vh 0 5vh;background:transparent;border:0;text-align:center;letter-spacing:.5em}
+.gate.login input:not(.long),.gate.login input::placeholder{color:transparent;caret-color:transparent}
+.dots{position:absolute;inset:auto 0 0;display:flex;justify-content:space-around;height:clamp(76px,9vh,130px);pointer-events:none}
+.long+.dots{display:none}
+.dots i{width:13%;border-bottom:2px solid #526f94;display:grid;place-items:center}
+.dots i:after{content:'';width:clamp(12px,1vw,22px);aspect-ratio:1;border:2px solid #899eb9;border-radius:50%}
+.dots .filled:after{background:#c2ccdb;border-color:#c2ccdb}
+.gate input:focus-visible{outline:1px solid #526f94}
+.gate button{width:100%;margin:0;background:transparent;border:0;color:#97adc9;font-size:clamp(16px,1.2vw,25px)}
+.gate button[type=submit]{background:#405d80;color:#d2ddea;font:650 clamp(20px,1.5vw,32px) Sora;min-height:clamp(58px,8vh,100px);border-radius:17px;position:relative}
+.gate button[type=submit]:after{content:'→';position:absolute;right:6%}
+.gate button:hover{filter:brightness(1.2)}
+.gate #notice{margin:1vh 0}
+.gate.setup{background-attachment:fixed}
+@media(max-width:890px){main.gate{background:linear-gradient(0deg,#0c121c 4%,#0c121cdd 67%,#0c121c33),url(ascension.webp) right top/auto 75svh no-repeat,#0c121c;padding:28px 7vw}.gate .panel{width:min(100%,480px);margin:auto 0;padding-top:12vh}.gate h1{margin-bottom:4vh}.gate.setup .panel{padding-top:5vh}}
