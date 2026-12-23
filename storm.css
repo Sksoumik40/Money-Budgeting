@@ -1,0 +1,51 @@
+@font-face{font-family:Sora;src:url(sora.ttf);font-weight:100 800}
+@font-face{font-family:Manrope;src:url(manrope.ttf);font-weight:200 800}
+@font-face{font-family:Space;src:url(spacegrotesk.ttf);font-weight:300 700}
+@font-face{font-family:Jet;src:url(jetbrainsmono.ttf);font-weight:100 800}
+:root{color-scheme:dark;--rail:clamp(242px,17.2vw,320px)}
+body,.intro{background:radial-gradient(ellipse 51vw 51vw at 73% 34%,#344760,transparent 85%),#0c121c;color:#aeb9c9;font:550 16px/1.5 Manrope,sans-serif;background-attachment:fixed}
+body{min-height:100dvh}
+aside{width:var(--rail);background:#121a26;border:0;padding:4vh 1vw}
+aside h3{font:650 clamp(17px,1.25vw,24px) Space;gap:0;margin:0 0 3.4vh .7vw}
+aside h3 img{margin-right:1vw}
+nav button{font:650 clamp(14px,1.12vw,20px) Manrope;color:#9aa9bc;padding:0 8px;height:clamp(37px,5.25vh,62px);display:flex;align-items:center;gap:6px}
+nav span{color:#7391b6;text-align:center;width:30px}
+nav button:last-child{margin-top:2vh;border-top:1px solid #293649;border-radius:0}
+main{margin-left:var(--rail);padding:5vh 3vw 5vh 2.2vw;max-width:1800px}
+h1,h2,h3,.value{font-family:Sora,sans-serif;font-weight:650;letter-spacing:-.035em}
+h1{font-size:clamp(29px,3vw,58px)}
+small,.bar,.label{font:650 clamp(12px,1.05vw,20px) Jet;letter-spacing:.015em;text-transform:uppercase;color:#92a2b9}
+article,dialog,.hero{background:linear-gradient(132deg,#202e41,#162031);border:1px solid #364761;border-radius:22px}
+p,label,summary,b{color:#a3b6cd}
+button,input,select,textarea{background:#101a29;border-color:#374b65}
+button:hover,button:focus-visible{border-color:#7897ba}
+button.on,button[type=submit]{background:#344966;color:#d2deeb}
+aside button.on{background:#223045;border-color:transparent;color:#b4bfd0}
+.gate{padding:0;margin:6vh auto}
+.gate .hero{background:linear-gradient(120deg,#25364d,#131e30)}
+.home>small,.home>h1{display:none}
+.home .bar{position:absolute;right:3vw;top:4vh;z-index:2}
+.home .bar button{padding:6px 12px;background:#14203488}
+.cover{container-type:inline-size}
+.cover h1{margin:1vh 0 5.5cqw;font-size:3.88cqw;color:#a2abb9}
+.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;padding-bottom:5.8cqw}
+.deck article,.income{margin:0;border:0;padding:3.1cqw 2.45cqw;border-radius:2.1cqw;background:#1d2939;position:relative;min-width:0;overflow:hidden}
+.deck article{height:22.8cqw}
+.deck article:nth-child(2){transform:translateY(2.9cqw);background:#213046}
+.deck article:nth-child(3){transform:translateY(5.8cqw);background:#25354a}
+.deck img{position:absolute;bottom:2.6cqw;width:3.2cqw;height:auto}
+.ribbon{position:absolute;width:82%;right:2%;bottom:0;max-width:none}
+.value{font-size:3.95cqw;line-height:1.2;margin-top:1cqw;color:#a4aeba}
+.label{font-size:1.35cqw;color:#8393aa}
+.lower{display:grid;grid-template-columns:65% 1fr;gap:4.6cqw;margin-top:3.1cqw}
+.income{background:#151e2c;padding:2.5cqw}
+.bars{display:flex;align-items:end;gap:.46cqw;height:9cqw;margin-top:2cqw;border-bottom:1px solid #314158}
+.bars i{flex:1;background:#526f94;border-radius:3px 3px 0 0}
+.lower>div{align-self:center}
+.lower .value{font-size:3cqw;margin:.6cqw 0 1.6cqw}
+.lower .label:last-of-type{margin-top:8px}
+@media(max-width:1000px){.home .bar{position:static}.cover h1{font-size:5cqw}.label{font-size:14px}}
+@media(max-width:760px){aside{width:auto;padding:10px;position:static}aside h3{margin:0 0 6px}nav button:last-child{margin:0}nav button{width:auto}main{margin:0;padding:18px}.home .bar{position:static}.cover h1{font-size:6.4cqw}.deck{grid-template-columns:1fr;gap:12px;padding:0}.deck article:nth-child(n){height:124px;transform:none;padding:17px;border-radius:18px}.value,.lower .value{font-size:26px}.deck img{width:25px;bottom:12px}.ribbon{width:48%}.lower{grid-template-columns:1fr}.income{padding:18px}.bars{height:80px}.lower>div{padding:10px}}
+@media(max-width:760px){.deck .value{font-size:clamp(20px,6vw,30px)!important}}
+.home #view:not(:has(.cover:not([hidden]))){padding-top:55px}
+.home #view:not(:has(.cover:not([hidden]))) .bar{position:static}
